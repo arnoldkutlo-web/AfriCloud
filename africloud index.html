@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AfriCloud — Secure African Cloud Storage<\/title>
+  <meta name=\"description\" content=\"AfriCloud — secure, affordable cloud storage for individuals and businesses across Africa. Encrypted storage, easy sharing, and local data centers.\" \/>
+  <style>
+    :root{
+      --bg: #0b0f19;
+      --card: #12182a;
+      --muted: #8a94a6;
+      --text: #e7ecf3;
+      --primary: #6aa5ff;
+      --accent: #7ef0d6;
+      --danger: #ff7a7a;
+      --ring: rgba(106,165,255,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --maxw: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 80% -10%, rgba(126,240,214,.12), transparent 60%), var(--bg);color:var(--text);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(to bottom, rgba(11,15,25,.9), rgba(11,15,25,.6));backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg, var(--primary), var(--accent));box-shadow:0 6px 18px rgba(106,165,255,.35)}
+    .brand b{font-size:18px;letter-spacing:.4px}
+    .menu{display:flex;gap:22px;align-items:center}
+    .menu a{color:var(--muted)}
+    .menu a:hover{color:#fff}
+    .cta{padding:10px 16px;border-radius:12px;background:linear-gradient(135deg, var(--primary), #8fb8ff);color:#081026;box-shadow:0 8px 22px var(--ring);font-weight:600}
+    .hamburger{display:none;background:none;border:none;color:var(--text);font-size:24px}
+
+    /* Hero */
+    .hero{padding:72px 0 28px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(126,240,214,.12);color:var(--accent);border:1px solid rgba(126,240,214,.25);font-size:13px}
+    h1{font-size:clamp(32px, 5vw, 56px);line-height:1.1;margin:14px 0 10px}
+    .lead{color:#c6cfde;font-size:18px}
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#1a2238;color:#eaf1ff}
+    .btn.primary{background:linear-gradient(135deg, var(--primary), #8fb8ff);color:#081026;border:none;box-shadow:0 10px 26px var(--ring)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .mock{aspect-ratio:16/10;border-radius:16px;background:linear-gradient(180deg, #1b2440, #0f1426);border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+    .glow{position:absolute;inset:0;background:radial-gradient(500px 220px at 80% 20%, rgba(106,165,255,.25), transparent 60%), radial-gradient(500px 220px at 20% 80%, rgba(126,240,214,.18), transparent 60%)}
+
+    /* Features */
+    section{padding:56px 0}
+    .section-title{font-size:28px;margin:0 0 8px}
+    .section-lead{color:var(--muted);margin:0 0 24px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:18px}
+    .feature h3{margin:6px 0 6px}
+    .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(106,165,255,.14);border:1px solid rgba(106,165,255,.25);font-size:12px;color:#cfe1ff}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .quote{padding:22px;display:flex;gap:14px}
+    .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, #8fb8ff, var(--primary))}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .price .amt{font-size:32px;font-weight:800}
+    .price ul{padding-left:20px;margin:10px 0 0;color:#cbd5e1}
+
+    /* FAQ */
+    details{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px}
+    details summary{cursor:pointer;color:#dbe6ff}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input, textarea{background:#0e1425;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;color:var(--text)}
+    input:focus, textarea:focus{outline:none;box-shadow:0 0 0 6px var(--ring)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    /* Footer */
+    footer{padding:32px 0;color:#a9b3c5;border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid, .testimonials{grid-template-columns:1fr}
+      .grid-3, .pricing{grid-template-columns:1fr}
+      .menu{display:none}
+      .hamburger{display:block}
+      .mobile{display:none;flex-direction:column;gap:16px;padding:14px 0}
+      .mobile a{color:#d1daec}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="logo" aria-hidden="true"></span>
+        <b>AfriCloud</b>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get Started</a>
+      </nav>
+      <button class="hamburger" aria-label="Open menu" id="hamburger">☰</button>
+    </div>
+    <div class="container mobile" id="mobileNav" aria-label="Mobile menu">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">🔒 Secure • African Cloud Storage</span>
+          <h1>Store, share and protect your files with AfriCloud — secure, affordable cloud storage for Africa.</h1>
+          <p class="lead">A polished, responsive one‑page template with a modern aesthetic. Customize the copy, swap the colors, and deploy in minutes.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Start Now</a>
+            <a class="btn" href="#features">See Features</a>
+          </div>
+          <div style="margin-top:16px;color:var(--muted);font-size:14px">Free 5GB • Encrypted • Fast uploads across Africa</div>
+        </div>
+        <div class="card mock">
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos / Social proof -->
+    <section class="container" aria-label="Trusted by">
+      <div class="card" style="padding:16px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <span class="tag">Trusted by creators</span>
+        <div style="display:flex;gap:26px;align-items:center;color:#b7c2d6">
+          <span>Acme Co</span>
+          <span>Globex</span>
+          <span>Umbrella</span>
+          <span>Initech</span>
+          <span>Hooli</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container">
+      <h2 class=\"section-title\">Everything you need for secure storage<\/h2>
+      <p class=\"section-lead\">Encrypted storage, fast uploads across Africa, easy sharing, and team collaboration.</p>
+      <div class=\"grid-3\">
+        <div class="card feature">
+          <span class=\"tag\">Encrypted</span>
+          <h3>End-to-end encrypted storage for your privacy</h3>
+          <p>Fluid layout scales from phones to desktops with smart spacing and readable type.</p>
+        </div>
+        <div class="card feature">
+          <span class=\"tag\">Fast</span>
+          <h3>Optimised uploads across African regions — minimal latency</h3>
+          <p>Zero dependencies. Inline CSS + a dash of vanilla JS keeps pages snappy.</p>
+        </div>
+        <div class="card feature">
+          <span class=\"tag\">Collaborative</span>
+          <h3>Team folders, shared links, and permission controls</h3>
+          <p>Semantic HTML, good contrast, focus rings, and reduced‑motion friendly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container">
+      <div class="testimonials">
+        <div class="card quote">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <strong>"So easy to customize!"</strong>
+            <p class="section-lead">We launched our landing page in an afternoon and it already looks pro.</p>
+            <div style="color:#9fb1d2">— Happy Customer</div>
+          </div>
+        </div>
+        <div class="card quote">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <strong>"Loads insanely fast."</strong>
+            <p class="section-lead">No frameworks, no problem. Lighthouse loves it and so do we.</p>
+            <div style="color:#9fb1d2">— Speed Enthusiast</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container">
+      <h2 class="section-title">Simple pricing</h2>
+      <p class="section-lead">Start free, upgrade when you grow.</p>
+      <div class="pricing">
+        <div class="card price">
+          <div class="hd">
+            <b>Free<\/b>
+          <span class=\"amt\">5 GB</span>
+          </div>
+          <ul>
+            <li>5 GB storage</li>
+            <li>Basic uploads & downloads</li>
+            <li>Email support</li>
+          <\/ul>
+          <div style=\"margin-top:12px\">
+            <a class=\"btn\" href=\"#contact\">Start Free</a>
+          <\/div>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="btn" href="#contact">Choose Free</a>
+          </div>
+        </div>
+        <div class="card price" style="outline:2px solid rgba(126,240,214,.35)">
+          <div class="hd">
+            <b>Pro<\/b>
+            <span class=\"amt\">P99\/mo</span>
+          </div>
+          <ul>
+            <li>1 TB storage</li>
+            <li>File versioning</li>
+            <li>Priority support</li>
+          <\/ul>
+          <div style=\"margin-top:12px\">
+            <a class=\"btn primary\" href=\"#contact\">Choose Pro</a>
+          <\/div>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="btn primary" href="#contact">Choose Pro</a>
+          </div>
+        </div>
+        <div class="card price">
+          <div class="hd">
+            <b>Business<\/b>
+            <span class=\"amt\">P499\/mo</span>
+          </div>
+          <ul>
+            <li>5 TB storage</li>
+            <li>Team accounts & sharing</li>
+            <li>99.9% uptime SLA</li>
+          <\/ul>
+          <div style=\"margin-top:12px\">
+            <a class=\"btn\" href=\"#contact\">Choose Business</a>
+          <\/div>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="btn" href="#contact">Choose Business</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container">
+      <h2 class="section-title">Frequently asked</h2>
+      <div class="grid-3">
+        <details>
+          <summary>Can I add more pages?</summary>
+          <p>Yes! Duplicate this file and update the nav links, or wire pages together in a folder structure.</p>
+        </details>
+        <details>
+          <summary>How do I change colors and fonts?</summary>
+          <p>Edit the <code>:root</code> CSS variables at the top. You can also import Google Fonts in the <code>&lt;head&gt;</code>.</p>
+        </details>
+        <details>
+          <summary>Is this SEO friendly?</summary>
+          <p>Semantic headings, meta description, and fast load times help your ranking. Add Open Graph tags for social sharing.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <div class="grid-3" style="grid-template-columns:1.1fr .9fr">
+        <div>
+          <h2 class=\"section-title\">Start your AfriCloud free trial<\/h2>
+          <p class=\"section-lead\">Create an account or ask about business plans. Free 5GB to get started.</p>
+          <div class="card" style="padding:18px; margin-top:10px">
+            <form id="contactForm">
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your name" required />
+                <input type="email" name="email" placeholder="Email address" required />
+              </div>
+              <input type="text" name="subject" placeholder="Subject" />
+              <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+              <button class="btn primary" type="submit">Send message</button>
+              <div id="formMsg" style="margin-top:8px;color:var(--muted)"></div>
+            </form>
+          </div>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Contact details</h3>
+          <p class="section-lead">Email: arnoldkutlo@gmail.com • Phone: +267 72172993</p>
+          <p class="section-lead">Location: Gaborone, Botswana</p>
+          <hr style="border-color:rgba(255,255,255,.08)" />
+          <p style="color:#c1cbe0">Prefer WhatsApp or Facebook? Add quick links here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div>© <span id="year"></span> AfriCloud. All rights reserved.</div>
+      <div style="display:flex;gap:14px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger?.addEventListener('click', () => {
+      const shown = mobileNav.style.display === 'flex';
+      mobileNav.style.display = shown ? 'none' : 'flex';
+      hamburger.setAttribute('aria-expanded', String(!shown));
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el){ e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        if (mobileNav.style.display === 'flex') mobileNav.style.display = 'none';
+      });
+    });
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);	
+      const data = Object.fromEntries(formData.entries());
+      msg.textContent = 'Sending…';
+
+      // Simulate async submit. Replace this with your API/Email service.
+      await new Promise((r) => setTimeout(r, 900));
+      console.log('Submitted contact form:', data);
+
+      msg.textContent = 'Thanks! We\'ll be in touch shortly.';
+      form.reset();
+    });
+
+    // Dynamic year in footer
+    const yr = document.getElementById('year');
+    if (yr) yr.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
